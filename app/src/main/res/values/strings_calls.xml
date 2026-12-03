@@ -82,7 +82,9 @@
     <string name="calls_web_min_bad">Ελάχιστες κακές κριτικές:</string>
     <string name="calls_web_min_bad_less">Λιγότερες κριτικές</string>
     <string name="calls_web_min_bad_more">Περισσότερες κριτικές</string>
-    <string name="calls_web_unrated_warning">Προσοχή: αυτές οι λίστες δείχνουν απλώς ποιοι αριθμοί αναζητήθηκαν, όχι κακές κριτικές — μπορεί να περιέχουν και τράπεζες, νοσοκομεία ή γιατρούς.</string>
+    <string name="calls_web_unrated_help">Οι αριθμοί αυτών των λιστών ελέγχονται ένας-ένας στο white-pages.gr (έως 80 την ημέρα) και μπλοκάρονται μόνο αν έχουν κακές κριτικές.</string>
+    <string name="calls_web_checks">Έλεγχος αριθμών white-pages: %1$d ελέγχθηκαν · %2$d με κακές κριτικές · %3$d σε αναμονή</string>
+    <string name="calls_web_checks_paused">Ο έλεγχος αριθμών σταμάτησε έως %1$s: %2$s.</string>
     <string name="calls_update_now">Ενημέρωση τώρα</string>
     <string name="calls_sync_running">Γίνεται ενημέρωση…</string>
 

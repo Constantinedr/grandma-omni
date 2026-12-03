@@ -30,6 +30,10 @@ class WhitePagesParserTest {
         )
         assertEquals(listOf(true, true, false, true, false, false), items.map { it.bad })
         assertEquals(
+            listOf(RatingKind.BAD, RatingKind.BAD, RatingKind.GOOD, RatingKind.BAD, RatingKind.GOOD, RatingKind.NEUTRAL),
+            items.map { it.kind },
+        )
+        assertEquals(
             listOf("Επικίνδυνος", "Επικίνδυνος", "Χρήσιμος", "Ενοχλητικός", "Ασφαλής", "Ουδέτερος"),
             items.map { it.label },
         )
@@ -61,6 +65,16 @@ class WhitePagesParserTest {
         for (s in listOf(WebSection.WP_MOST_SEARCHED, WebSection.WP_RECENTLY_ADDED, WebSection.WP_RECENTLY_SEARCHED)) {
             assertTrue(parsed.getValue(s).none { it.bad || it.evidenceId != null })
         }
+    }
+
+    @Test
+    fun candidateListsKeepTheLinkSpellingAndPageOrder() {
+        val added = parsed.getValue(WebSection.WP_RECENTLY_ADDED)
+        assertEquals(listOf("306900000010", "2100000011"), added.map { it.href })
+        assertEquals(listOf(0, 1), added.map { it.position })
+        val searched = parsed.getValue(WebSection.WP_RECENTLY_SEARCHED)
+        assertEquals(listOf("2100000012", "00447000000013"), searched.map { it.href })
+        assertEquals(listOf("2100000008", "6900000009"), parsed.getValue(WebSection.WP_MOST_SEARCHED).map { it.href })
     }
 
     @Test
@@ -97,6 +111,7 @@ class WhitePagesParserTest {
         """.trimIndent()
         val items = WhitePagesParser.parse(html).getValue(WebSection.WP_RECENT_RATINGS_BAD)
         assertEquals(listOf(true, false), items.map { it.bad })
+        assertEquals(listOf(RatingKind.BAD, RatingKind.GOOD), items.map { it.kind })
     }
 
     @Test
@@ -115,5 +130,11 @@ class WhitePagesParserTest {
         for (ok in listOf("Χρήσιμος", "Ασφαλής", "Ουδέτερος", "Ουδέτερη", "Χρήσιμη", "Αξιόπιστη", "", null, "Μη επικίνδυνη")) {
             assertFalse(ok.toString(), RatingLabels.isBad(ok))
         }
+        assertEquals(RatingKind.GOOD, RatingLabels.kindOf("Χρήσιμος"))
+        assertEquals(RatingKind.GOOD, RatingLabels.kindOf("Ασφαλής"))
+        assertEquals(RatingKind.NEUTRAL, RatingLabels.kindOf("Ουδέτερος"))
+        assertEquals(RatingKind.UNKNOWN, RatingLabels.kindOf("Κάτι άλλο"))
+        assertEquals(RatingKind.NEUTRAL, RatingLabels.kindOfWhitePages(null, "3"))
+        assertEquals(RatingKind.BAD, RatingLabels.kindOfWhitePages("", "2"))
     }
 }

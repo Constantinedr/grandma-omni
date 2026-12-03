@@ -15,17 +15,22 @@ internal fun interface PageFetcher {
 
 internal class HttpStatusException(val code: Int) : IOException("HTTP $code")
 internal class PageTooLargeException(limit: Int) : IOException("Page larger than $limit bytes")
-internal class RedirectException(message: String) : IOException(message)
+internal open class RedirectException(message: String) : IOException(message)
+
+/** A same-site redirect that the fetcher's policy does not allow; [location] is where it pointed. */
+internal class RedirectRefusedException(val location: String) : RedirectException("Redirect to $location refused")
 
 /**
  * Plain GET with [HttpURLConnection]: honest User-Agent, 15 s connect/read timeouts, at most
  * [maxBytes] read, body decoded as UTF-8. Redirects are followed (at most [MAX_REDIRECTS]) but
- * only within the same site, so a redirect can never make the app read some other website.
+ * only within the same site, so a redirect can never make the app read some other website, and
+ * only to URLs that [allowRedirect] accepts (otherwise [RedirectRefusedException]).
  */
 internal class HttpFetcher(
     private val connectTimeoutMillis: Int = 15_000,
     private val readTimeoutMillis: Int = 15_000,
     private val maxBytes: Int = 3 * 1024 * 1024,
+    private val allowRedirect: (URL) -> Boolean = { true },
 ) : PageFetcher {
 
     override fun fetch(url: String): String {
@@ -49,6 +54,7 @@ internal class HttpFetcher(
                     val next = URL(current, location)
                     if (next.protocol != "https" && next.protocol != "http") throw RedirectException("Redirect to ${next.protocol}")
                     if (siteOf(next.host) != siteOf(original.host)) throw RedirectException("Redirect to ${next.host}")
+                    if (!allowRedirect(next)) throw RedirectRefusedException(next.toString())
                     current = next
                     continue
                 }

@@ -1,10 +1,79 @@
 package com.grandma.omni.calls.web
 
 /**
- * Small synthetic pages that mirror the markup of the two real pages. All numbers are fake
+ * Small synthetic pages that mirror the markup of the real pages. All numbers are fake
  * (69000000xx / 21000000xx); no real page content is stored in the repository.
  */
 object WebFixtures {
+
+    /** Rank digits of white-pages.gr labels: 1 Επικίνδυνος … 5 Χρήσιμος. */
+    val WP_LABELS = mapOf(1 to "Επικίνδυνος", 2 to "Ενοχλητικός", 3 to "Ουδέτερος", 4 to "Ασφαλής", 5 to "Χρήσιμος")
+
+    /**
+     * A white-pages.gr number page (https://www.white-pages.gr/arithmos/N) with the given visible
+     * comments (rank digits, first page only), header total, danger % and, for pages with several
+     * comment pages, the per-label filter block (rank digit -> count over all pages).
+     */
+    fun numberPage(
+        number: String,
+        ranks: List<Int>,
+        total: Int = ranks.size,
+        dangerPct: Int = 0,
+        filter: Map<Int, Int>? = null,
+    ): String {
+        val comments = if (total == 0) {
+            // A number without ratings shows one placeholder comment without an id.
+            """<div class="comments-container comment-list shadow-container ">
+<div class="comment-item"><div class="td-rank"><strong class="rank r3">Ουδέτερος</strong></div>
+<div class="comment"><p class="comment-text comment-text-default"><strong class="comment-heading">Μήνυμα από το διαχειριστή</strong> Βοηθήστε άλλους επισκέπτες.</p></div></div></div>"""
+        } else {
+            val items = ranks.mapIndexed { i, r ->
+                val label = WP_LABELS.getValue(r)
+                """      <div class="comment-item  " id="id-comment${700000000 + i}">  <div class="td-rank">  <strong class="rank r$r">$label</strong>  </div>
+<div class="comment">  <p class="comment-text">Σχόλιο $i</p>
+<div class="flex-between"><p class="flex"><span class="td-rank2">  <strong class="rank r$r">$label</strong>  </span>
+<span class="date"><i class="fa fa-clock-o"></i>05/11/2026</span>
+<a class="like plus " data-idcomment="${700000000 + i}" href="#" title="Συστήνω"><i class="fa fa-thumbs-o-up"><span class="plus-text">0</span></i></a></p>
+<p class="comment-buttons"><a class="reply-button" data-idcomment="${700000000 + i}" href="#"><span>Κάντε απάντηση</span></a></p>
+</div>    </div>  </div>"""
+            }.joinToString("  ")
+            val filterBlock = filter?.let { f ->
+                """<div id="filter-rank-only">   <div id="filter-rank">""" + f.entries.joinToString(" ") { (r, n) ->
+                    """<a href="/arithmos/$number/r/$r" class="r$r">${WP_LABELS.getValue(r)} <span class="badge">$n</span></a>"""
+                } + "</div>    </div>"
+            }.orEmpty()
+            val pages = if (filter != null) {
+                """<ul id="pagination">   <li><a class="current" rel="nofollow" href="/arithmos/$number" data-page="1">1</a></li>
+<li><a href="/arithmos/$number/p/2" data-page="2">2</a></li></ul>"""
+            } else ""
+            filterBlock + """<div class="comments-container  comment-list shadow-container ${if (filter != null) "comments-pagination" else ""}">""" +
+                items + "</div>" + pages
+        }
+        return """<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><title>$number – Αριθμός αξιολογήσεων: $total×</title>
+<script> var cisApp={ recatpchaLoaded:  false  }; </script></head>
+<body id="nohome" class="ctrl-number ">
+<div id="header"><form method="post" action="/search"><input type="text" name="search" id="search" value="$number"></form></div>
+<div id="content">    <h2>Στατιστικά</h2>
+<table class="first detail "><tbody>  <tr class="tr"><td id="progress-bar-desc" class="td22"><strong>Βαθμός του κινδύνου:</strong></td>
+<td class="td78"><div id="progress-bar-wrapper"><div id="progress-bar-inner" class="progress-bar-rank5"><span id="progress-bar-inner-text">$dangerPct %</span></div></div></td></tr>
+<tr class="tr"><td class="td22"><strong>Αριθμός αξιολογήσεων:</strong></td><td class="td78"><span id="count-comments">$total</span> <span>&times;</span></td></tr>
+</tbody></table>
+<div id="number-form-wrapper"><form id="comment-form" method="post" action="/arithmos/$number">
+<div id="select-wrapper"><div id="rank-wrapper1" class="rank "><label for="rank1">Επικίνδυνος <input type="radio" value="1" id="rank1" name="rank"></label></div>
+<div id="rank-wrapper5" class="rank "><label for="rank5">Χρήσιμος <input type="radio" value="5" id="rank5" name="rank"></label></div></div>
+<input type="hidden" name="recaptchaKey" value="test-key"><div id="recaptcha-comment-wrapper"></div>
+</form></div>
+<div id="comments"><h2>Σχόλια για τον αριθμό <strong class="cislo">$number</strong></h2></div>
+$comments
+<div id="sidebar"><h2>Άλλοι αριθμοί στη βάση δεδομένων</h2><div class="cloud"><strong><a class="n" href="/arithmos/6900000999">6900000999</a></strong></div></div>
+</div></body></html>"""
+    }
+
+    /** A "please prove you are human" page instead of a number page. */
+    val CAPTCHA_PAGE = """<!DOCTYPE html><html><head><title>Έλεγχος ασφαλείας</title></head><body>
+<h1>Επιβεβαίωση</h1><form method="post" action="/captcha/check"><div class="g-recaptcha" data-sitekey="x"></div>
+<input type="submit" value="OK"></form></body></html>"""
 
     /** white-pages.gr homepage, cut down to the parts the parser reads plus some noise. */
     val WHITE_PAGES_HOME = """

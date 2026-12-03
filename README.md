@@ -24,16 +24,22 @@ Numbers come from four places:
    (see [Editing the blocklist](#editing-the-blocklist)).
 2. **Your own online copy** of such a file (an `https://` link under "Ρυθμίσεις για
    προχωρημένους"), refreshed daily.
-3. **"Αυτόματες λίστες από το internet"**: once a day Omni reads exactly two pages, the
+3. **"Αυτόματες λίστες από το internet"**: once a day Omni reads two list pages, the
    [white-pages.gr](https://www.white-pages.gr/) home page and
-   [poiosmekalese.gr's recent reviews](https://poiosmekalese.gr/phone/recent). It never opens
-   individual number pages, and the numbers it collects stay on the phone.
+   [poiosmekalese.gr's recent reviews](https://poiosmekalese.gr/phone/recent). The numbers it
+   collects stay on the phone.
    - Rating-based lists (poiosmekalese.gr bad reviews; white-pages.gr "Επικίνδυνοι",
      "Ενοχλητικοί" and recent bad ratings) block a number once it has at least **N bad reviews**
-     (N adjustable 1–5, default 2).
+     (N adjustable 1–5, default 2) and more bad than good reviews (white-pages.gr's recent good
+     ratings, "Χρήσιμος"/"Ασφαλής", are recorded too).
    - white-pages.gr "Οι πιο περιζήτητοι", "Πρόσφατα προστέθηκαν" and "Πρόσφατα αναζητήθηκαν" list
-     numbers people *searched for*, not reviews, so they can include banks, hospitals or doctors.
-     They are on by default; each list has its own switch.
+     numbers people *searched for*, not reviews. Omni checks each of them on its own white-pages.gr
+     page (`/arithmos/<number>`) and blocks it only if that page shows at least N bad reviews and
+     more bad than good ones. The checks are deliberately slow: at most 80 pages a day, 8–15 s
+     apart, in batches of 20 every ~10 minutes; a number is checked again only if it reappears
+     in a list more than 30 days after its last check, and never once it is known to be bad.
+     If the site refuses or asks for a CAPTCHA (HTTP 403/429/503), the checks pause for 7 days.
+     The lists are on by default; each has its own switch.
 4. **Numbers blocked by hand** in the app.
 
 Anything on the **"Ποτέ μπλοκάρισμα"** (never block) list is never blocked, whatever the source.

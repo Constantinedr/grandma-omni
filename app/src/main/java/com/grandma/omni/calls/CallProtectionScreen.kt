@@ -48,7 +48,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -74,6 +73,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.grandma.omni.R
+import com.grandma.omni.calls.web.VerificationStatus
 import com.grandma.omni.calls.web.WebSection
 import com.grandma.omni.calls.web.WebSite
 import com.grandma.omni.calls.web.WebSources
@@ -104,6 +104,8 @@ private data class CallsUiData(
     val webSections: Set<WebSection>,
     val minBadReviews: Int,
     val webStatus: WebSyncStatus?,
+    /** white-pages.gr number checks; null when no search list is enabled. */
+    val numberChecks: VerificationStatus?,
     val savedUrl: String,
     val urlStatus: SyncStatus?,
 )
@@ -131,6 +133,8 @@ private fun loadUiData(context: Context): CallsUiData {
             if (description != null) webDescriptions[call.normalized] = description
         }
     }
+    val webSections = WebListSettings.enabledSections(context)
+    val minBadReviews = WebListSettings.minBadReviews(context)
     return CallsUiData(
         counts = repo.counts(),
         log = log,
@@ -139,9 +143,14 @@ private fun loadUiData(context: Context): CallsUiData {
         manual = repo.manualNumbers(),
         allowed = repo.allowedNumbers(),
         webEnabled = WebListSettings.isEnabled(context),
-        webSections = WebListSettings.enabledSections(context),
-        minBadReviews = WebListSettings.minBadReviews(context),
+        webSections = webSections,
+        minBadReviews = minBadReviews,
         webStatus = BlocklistSync.lastWebStatus(context),
+        numberChecks = if (webSections.any { !it.ratingBased }) {
+            WebSources.verificationStatus(context.filesDir, webSections, minBadReviews)
+        } else {
+            null
+        },
         savedUrl = BlocklistSync.getUrl(context).orEmpty(),
         urlStatus = BlocklistSync.lastStatus(context),
     )
@@ -472,6 +481,7 @@ fun CallProtectionScreen(onBack: () -> Unit) {
                     minBadReviews = d.minBadReviews,
                     webCount = d.counts.web,
                     status = d.webStatus,
+                    numberChecks = d.numberChecks,
                     syncing = syncing,
                     canSync = d.webEnabled || d.savedUrl.isNotEmpty(),
                     onEnabledChange = { setWebEnabled(it) },
@@ -698,6 +708,7 @@ private fun WebListsCard(
     minBadReviews: Int,
     webCount: Int,
     status: WebSyncStatus?,
+    numberChecks: VerificationStatus?,
     syncing: Boolean,
     canSync: Boolean,
     onEnabledChange: (Boolean) -> Unit,
@@ -725,6 +736,7 @@ private fun WebListsCard(
                     fontWeight = FontWeight.Bold,
                 )
                 WebStatusLines(status)
+                if (numberChecks != null) NumberCheckLines(numberChecks)
 
                 HorizontalDivider()
                 BodyText(stringResource(R.string.calls_web_min_bad))
@@ -764,7 +776,7 @@ private fun WebListsCard(
                 }
 
                 HorizontalDivider()
-                WarningBox(stringResource(R.string.calls_web_unrated_warning))
+                BodyText(stringResource(R.string.calls_web_unrated_help))
                 for (section in WebSection.entries) {
                     if (section.ratingBased) continue
                     SwitchRow(
@@ -808,6 +820,23 @@ private fun WebStatusLines(status: WebSyncStatus?) {
                 color = MaterialTheme.colorScheme.error,
             )
         }
+    }
+}
+
+@Composable
+private fun NumberCheckLines(checks: VerificationStatus) {
+    BodyText(stringResource(R.string.calls_web_checks, checks.checked, checks.bad, checks.pending))
+    val pausedUntil = checks.pausedUntil
+    if (pausedUntil != null) {
+        Text(
+            text = stringResource(
+                R.string.calls_web_checks_paused,
+                formatFullDateTime(pausedUntil),
+                checks.pauseReason ?: stringResource(R.string.calls_unknown_error),
+            ),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.error,
+        )
     }
 }
 
@@ -931,22 +960,6 @@ private fun StepButton(symbol: String, description: String, enabled: Boolean, on
             .semantics { contentDescription = description },
     ) {
         Text(symbol, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-    }
-}
-
-@Composable
-private fun WarningBox(text: String) {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.errorContainer,
-        contentColor = MaterialTheme.colorScheme.onErrorContainer,
-    ) {
-        Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Filled.Warning, contentDescription = null, modifier = Modifier.size(32.dp))
-            Spacer(Modifier.width(12.dp))
-            Text(text, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
-        }
     }
 }
 

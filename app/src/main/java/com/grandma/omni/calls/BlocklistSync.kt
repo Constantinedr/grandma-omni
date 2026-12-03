@@ -5,7 +5,9 @@ import android.util.Log
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequest
 import androidx.work.PeriodicWorkRequest
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
@@ -15,6 +17,7 @@ import com.grandma.omni.calls.web.WebSite
 import com.grandma.omni.calls.web.WebSources
 import com.grandma.omni.calls.web.WebSyncResult
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
@@ -45,10 +48,16 @@ data class SyncAllOutcome(val web: WebSyncResult?, val remote: SyncOutcome?)
  *    the background worker; "Ενημέρωση τώρα" in the UI always runs it,
  *  - the optional remote list URL set in the advanced settings.
  * The periodic work is scheduled whenever either of them is active.
+ *
+ * After each internet-lists read, numbers from the white-pages.gr search lists are checked one
+ * by one on their own page ([WebSources.verifyBatch]) by a separate chain of one-time workers
+ * ([NumberCheckWorker]): a batch of at most 20 lookups, then the next batch ~10 minutes later,
+ * until nothing is waiting, the daily limit is reached or the site asks us to stop.
  */
 object BlocklistSync {
 
     const val UNIQUE_WORK_NAME = "calls_blocklist_sync"
+    const val NUMBER_CHECK_WORK_NAME = "calls_number_checks"
     const val MAX_BYTES = 2 * 1024 * 1024
 
     private const val TAG = "OmniBlocklistSync"
@@ -56,6 +65,8 @@ object BlocklistSync {
     private const val MAX_REDIRECTS = 5
     /** The worker skips the web read if one happened less than this long ago. */
     private const val WEB_MIN_INTERVAL_MS = 20L * 60 * 60 * 1000
+    /** Pause between two batches of number checks. */
+    private const val NUMBER_CHECK_BATCH_DELAY_MIN = 10L
 
     private const val KEY_URL = "remote_url"
     private const val KEY_LAST_TIME = "sync_last_time"
@@ -155,6 +166,42 @@ object BlocklistSync {
         } else {
             WorkManager.getInstance(app).cancelUniqueWork(UNIQUE_WORK_NAME)
         }
+        if (!WebListSettings.isEnabled(app)) {
+            WorkManager.getInstance(app).cancelUniqueWork(NUMBER_CHECK_WORK_NAME)
+        }
+    }
+
+    /**
+     * Starts the number checks unless a batch is already running or waiting (KEEP). Called after
+     * each internet-lists read and at app start; cheap if nothing is waiting.
+     */
+    fun kickNumberChecks(context: Context) {
+        val app = context.applicationContext
+        if (!WebListSettings.isEnabled(app)) return
+        if (WebListSettings.enabledSections(app).none { !it.ratingBased }) return
+        WorkManager.getInstance(app)
+            .enqueueUniqueWork(NUMBER_CHECK_WORK_NAME, ExistingWorkPolicy.KEEP, numberCheckRequest(0L))
+    }
+
+    /** Called by a finished batch that left numbers waiting: the next batch runs ~10 minutes later. */
+    internal fun scheduleNextNumberChecks(context: Context) {
+        val app = context.applicationContext
+        WorkManager.getInstance(app).enqueueUniqueWork(
+            NUMBER_CHECK_WORK_NAME,
+            // The current batch is still running: append so the next one waits for it.
+            ExistingWorkPolicy.APPEND_OR_REPLACE,
+            numberCheckRequest(NUMBER_CHECK_BATCH_DELAY_MIN),
+        )
+    }
+
+    private fun numberCheckRequest(delayMinutes: Long): OneTimeWorkRequest {
+        val constraints = Constraints.Builder()
+            .setRequiredNetworkType(NetworkType.CONNECTED)
+            .build()
+        return OneTimeWorkRequest.Builder(NumberCheckWorker::class.java)
+            .setConstraints(constraints)
+            .setInitialDelay(delayMinutes, TimeUnit.MINUTES)
+            .build()
     }
 
     // ---- syncing (blocking: call from a background thread) ----
@@ -198,6 +245,12 @@ object BlocklistSync {
             recordWebStatus(app, result, now)
             BlocklistRepository.get(app).invalidateWeb()
             result
+        }.also {
+            try {
+                kickNumberChecks(app)
+            } catch (t: Throwable) {
+                Log.w(TAG, "Could not start the number checks", t)
+            }
         }
     }
 
@@ -340,5 +393,31 @@ class BlocklistSyncWorker(
         } else {
             Result.success()
         }
+    }
+}
+
+/**
+ * One batch of white-pages.gr number checks ([WebSources.verifyBatch]); schedules the next batch
+ * while numbers are waiting. Progress is saved after every lookup, so a stopped worker loses
+ * nothing. Never retries on its own: the site is not asked again before the next batch.
+ */
+class NumberCheckWorker(
+    appContext: Context,
+    params: WorkerParameters,
+) : CoroutineWorker(appContext, params) {
+
+    override suspend fun doWork(): Result {
+        val app = applicationContext
+        if (!WebListSettings.isEnabled(app)) return Result.success()
+        val result = runInterruptible(Dispatchers.IO) {
+            WebSources.verifyBatch(
+                app.filesDir,
+                WebListSettings.enabledSections(app),
+                WebListSettings.minBadReviews(app),
+            )
+        }
+        BlocklistRepository.get(app).invalidateWeb()
+        if (result.shouldContinue && !isStopped) BlocklistSync.scheduleNextNumberChecks(app)
+        return Result.success()
     }
 }
