@@ -13,4 +13,6 @@
     <string name="home_meds_subtitle">Λίστα για τον γιατρό</string>
     <string name="home_calls_title">Προστασία κλήσεων</string>
     <string name="home_calls_subtitle">Μπλοκάρισμα ενοχλητικών αριθμών</string>
+    <string name="home_landline_title">Σταθερό τηλέφωνο</string>
+    <string name="home_landline_subtitle">Ποιος κάλεσε και προειδοποιήσεις</string>
 </resources>

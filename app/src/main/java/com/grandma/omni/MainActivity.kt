@@ -24,6 +24,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -44,6 +45,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.grandma.omni.calls.CallProtectionScreen
+import com.grandma.omni.landline.LandlineScreen
+import com.grandma.omni.landline.LandlineService
 import com.grandma.omni.meds.MedsScreen
 import com.grandma.omni.ui.OmniScaffold
 import com.grandma.omni.ui.theme.OmniTheme
@@ -55,7 +58,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /** Top-level screens. Add a value here (and a tile in [HomeScreen]) for each new feature. */
-enum class Screen { Home, Meds, Calls }
+enum class Screen { Home, Meds, Calls, Landline }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -75,6 +78,13 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    override fun onResume() {
+        super.onResume()
+        // The app is on screen, so Android allows starting the landline service here (if it is
+        // switched on). Covers the case where it could not be started after a reboot or update.
+        LandlineService.startIfEnabled(this)
+    }
 }
 
 @Composable
@@ -87,6 +97,7 @@ private fun OmniRoot() {
         Screen.Home -> HomeScreen(onOpen = { screen = it })
         Screen.Meds -> MedsScreen(onBack = { screen = Screen.Home })
         Screen.Calls -> CallProtectionScreen(onBack = { screen = Screen.Home })
+        Screen.Landline -> LandlineScreen(onBack = { screen = Screen.Home })
     }
 }
 
@@ -120,6 +131,14 @@ private fun HomeScreen(onOpen: (Screen) -> Unit) {
             containerColor = colors.secondary,
             contentColor = colors.onSecondary,
             target = Screen.Calls,
+        ),
+        HomeTile(
+            title = stringResource(R.string.home_landline_title),
+            subtitle = stringResource(R.string.home_landline_subtitle),
+            icon = Icons.Filled.Home,
+            containerColor = colors.tertiary,
+            contentColor = colors.onTertiary,
+            target = Screen.Landline,
         ),
     )
 

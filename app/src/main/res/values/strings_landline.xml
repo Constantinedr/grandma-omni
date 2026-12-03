@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Landline warnings (package com.grandma.omni.landline). Greek UI text. -->
+    <string name="landline_title">Σταθερό τηλέφωνο</string>
+    <string name="landline_loading">Φόρτωση…</string>
+    <string name="landline_intro">Το Omni διαβάζει από το router της Cosmote ποιος κάλεσε το σταθερό. Αν η κλήση ήταν από αριθμό απάτης ή ενόχλησης, εμφανίζει μεγάλη κόκκινη προειδοποίηση στο κινητό, αμέσως μόλις τελειώσει η κλήση. Το σταθερό δεν μπορεί να μπλοκαριστεί· θα χτυπήσει κανονικά.</string>
+    <string name="landline_switch">Προειδοποιήσεις για το σταθερό</string>
+    <string name="landline_off">Ανενεργές.</string>
+    <string name="landline_status_line">%1$s (έλεγχος: %2$s)</string>
+    <string name="landline_need_password">Γράψτε πρώτα τον κωδικό του router (πιο κάτω) και πατήστε «Αποθήκευση και δοκιμή».</string>
+
+    <!-- Status of the last router check -->
+    <string name="landline_status_ok">Ενεργές: το router απαντά</string>
+    <string name="landline_status_no_password">Λείπει ο κωδικός του router</string>
+    <string name="landline_status_not_on_wifi">Εκτός Wi-Fi: ο έλεγχος γίνεται μόνο στο Wi-Fi του σπιτιού</string>
+    <string name="landline_status_not_speedport">Δεν βρέθηκε το router της Cosmote σε αυτό το Wi-Fi</string>
+    <string name="landline_status_wrong_password">Λάθος κωδικός router</string>
+    <string name="landline_status_locked">Το router κλείδωσε τη σύνδεση για λίγο (πολλοί λάθος κωδικοί). Δοκιμάστε ξανά σε λίγα λεπτά.</string>
+    <string name="landline_status_network">Το router δεν απαντά. Νέα προσπάθεια σε λίγο.</string>
+    <string name="landline_status_bad_response">Το router απάντησε με απρόσμενο τρόπο. Νέα προσπάθεια σε λίγο.</string>
+
+    <!-- Setup steps -->
+    <string name="landline_setup_notifications">Επιτρέψτε τις ειδοποιήσεις, αλλιώς οι προειδοποιήσεις δεν θα εμφανίζονται.</string>
+    <string name="landline_setup_notifications_button">Άδεια ειδοποιήσεων</string>
+    <string name="landline_setup_battery">Επιτρέψτε στο Omni να λειτουργεί πάντα στο παρασκήνιο, αλλιώς ο έλεγχος σταματά όταν κλείνει η οθόνη.</string>
+    <string name="landline_setup_battery_button">Να λειτουργεί πάντα</string>
+    <string name="landline_setup_fullscreen">Επιτρέψτε τις ειδοποιήσεις πλήρους οθόνης, ώστε η προειδοποίηση να ανοίγει μόνη της με κλειστή οθόνη.</string>
+    <string name="landline_setup_fullscreen_button">Άδεια πλήρους οθόνης</string>
+
+    <!-- Recent calls -->
+    <string name="landline_calls_title">Πρόσφατες κλήσεις στο σταθερό</string>
+    <string name="landline_refresh">Ανανέωση</string>
+    <string name="landline_checking">Έλεγχος…</string>
+    <string name="landline_calls_empty">Δεν υπάρχουν κλήσεις ακόμα. Πατήστε «Ανανέωση».</string>
+    <string name="landline_kind_missed">Αναπάντητη</string>
+    <string name="landline_kind_taken">Απαντήθηκε</string>
+    <string name="landline_kind_dialed">Εξερχόμενη</string>
+    <string name="landline_hidden_number">Απόκρυψη αριθμού</string>
+    <string name="landline_call_blocked">Αριθμός απάτης ή ενόχλησης (%1$s)</string>
+    <string name="landline_check">Έλεγχος</string>
+    <string name="landline_block">Μπλοκάρισμα</string>
+    <string name="landline_blocked_ok">Ο αριθμός %1$s μπλοκαρίστηκε στο κινητό. Αν καλέσει το σταθερό, θα εμφανιστεί προειδοποίηση.</string>
+
+    <!-- Router password -->
+    <string name="landline_router_title">Κωδικός router</string>
+    <string name="landline_router_help">Είναι το «password» στο αυτοκόλλητο κάτω από το router της Cosmote. Το Omni τον χρησιμοποιεί μόνο στο Wi-Fi του σπιτιού, μόνο για να διαβάσει τη λίστα κλήσεων, και δεν αλλάζει καμία ρύθμιση.</string>
+    <string name="landline_router_saved">Ο κωδικός έχει αποθηκευτεί. Για αλλαγή, γράψτε νέο.</string>
+    <string name="landline_router_password">Κωδικός (password)</string>
+    <string name="landline_router_show">Εμφάνιση κωδικού</string>
+    <string name="landline_router_hide">Απόκρυψη κωδικού</string>
+    <string name="landline_router_save">Αποθήκευση και δοκιμή</string>
+
+    <!-- Notifications -->
+    <string name="landline_channel_monitor">Έλεγχος σταθερού</string>
+    <string name="landline_channel_alerts">Προειδοποιήσεις σταθερού</string>
+    <string name="landline_monitor_title">Το Omni προσέχει το σταθερό</string>
+    <string name="landline_monitor_starting">Ξεκινά…</string>
+
+    <!-- Red warning -->
+    <string name="landline_alert_title">ΠΡΟΣΟΧΗ!</string>
+    <string name="landline_alert_missed_short">Αναπάντητη στο σταθερό από αριθμό απάτης (%1$s). Μην καλέσετε πίσω.</string>
+    <string name="landline_alert_taken_short">Η κλήση στο σταθερό ήταν από αριθμό απάτης (%1$s). Μη δώσετε χρήματα ή κωδικούς.</string>
+    <string name="landline_alert_missed_long">Μόλις είχατε αναπάντητη κλήση στο σταθερό από αριθμό που είναι γνωστός για απάτες ή ενοχλήσεις.\n\nΜΗΝ καλέσετε πίσω.</string>
+    <string name="landline_alert_taken_long">Η κλήση που μόλις είχατε στο σταθερό ήταν από αριθμό που είναι γνωστός για απάτες ή ενοχλήσεις.\n\nΜη δώσετε χρήματα, κωδικούς ή στοιχεία καρτών. Μην ανοίξετε την πόρτα σε όποιον έρθει «εκ μέρους» τους.\n\nΑν ανησυχείτε, πάρτε τηλέφωνο την οικογένεια.</string>
+    <string name="landline_alert_number">Αριθμός: %1$s · Ώρα: %2$s</string>
+    <string name="landline_alert_ok">Εντάξει, κατάλαβα</string>
+</resources>

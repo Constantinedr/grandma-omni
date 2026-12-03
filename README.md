@@ -8,6 +8,8 @@ tile per feature:
 
 - **Φάρμακα** (Medications): a list of her medicines to show the doctor.
 - **Προστασία κλήσεων** (Call protection): blocks known nuisance and scam numbers.
+- **Σταθερό τηλέφωνο** (Landline): who called the landline, and a red warning on the mobile right
+  after a call from a scam number.
 
 ## Features
 
@@ -45,6 +47,35 @@ Numbers come from four places:
 Anything on the **"Ποτέ μπλοκάρισμα"** (never block) list is never blocked, whatever the source.
 Put the doctor's, the pharmacy's and the family's numbers there. "Ξεμπλοκάρισμα" on a wrongly
 blocked call adds that number to it.
+
+### Landline warnings
+
+Grandma's landline is Cosmote internet telephony through the **Speedport Plus** router. Cosmote
+locks the router's phone settings, so the landline cannot be blocked: it always rings. What the
+router does offer, behind its admin password, is its call log (`/data/PhoneCalls.json`: the last
+100 missed, answered and dialled calls, with the caller's number). It adds a call only when the call
+**ends** (tested: about 2 seconds after the caller hung up), so Omni can warn right after a call,
+not while it rings.
+
+While the phone is on Wi-Fi, a foreground service ("Το Omni προσέχει το σταθερό") reads that log
+every 10 seconds. For each new incoming call from a number Omni would block on the mobile (same
+lists, same "Ποτέ μπλοκάρισμα"), it shows a red full-screen warning: after a missed call «Μην
+καλέσετε πίσω», after an answered one «Μη δώσετε χρήματα ή κωδικούς». Calls older than two hours
+(e.g. from before the phone came home) give no warning.
+
+The **Σταθερό τηλέφωνο** screen lists the recent incoming landline calls, highlights scam numbers,
+and has **Έλεγχος** (white-pages.gr page) and **Μπλοκάρισμα** (adds it to the mobile's blocklist,
+which also makes it raise landline warnings).
+
+Details and limits:
+- Omni sends the password only after `192.168.1.1` has identified itself as a "Speedport", only over
+  Wi-Fi, and only reads; it changes no router setting. Plain `http` is allowed for 192.168.1.1 only
+  (`res/xml/network_security_config.xml`).
+- To keep checking with the screen off, the service holds a wake lock and needs Omni exempted from
+  battery optimisation. That costs some battery.
+- A wrong password pauses checks for 30 minutes, so the router does not lock the login.
+- A Cosmote firmware update could change or lock the call-log page; the screen would then show an
+  error instead of "Ενεργές".
 
 ### Meds list
 
@@ -94,6 +125,25 @@ Needs **Android 10 or newer**.
 3. Android asks which app to use as the **"Caller ID & spam app"**. Choose **Omni**.
 
 From then on, calls from numbers on the blocklist are rejected automatically.
+
+## Setting up landline warnings
+
+On Grandma's phone, at home, on the home Wi-Fi:
+
+1. Open Omni and tap **Σταθερό τηλέφωνο**.
+2. Under **Κωδικός router**, type the `password` from the sticker under the Cosmote router and
+   press **Αποθήκευση και δοκιμή**. It should say "Ενεργές: το router απαντά" and the recent
+   landline calls appear.
+3. Turn on **Προειδοποιήσεις για το σταθερό**. Allow notifications when Android asks.
+4. Press each red setup button that appears until none is left: **Να λειτουργεί πάντα** (answer
+   "Allow"), and on Android 14+ **Άδεια πλήρους οθόνης** if shown (turn it on, press Back).
+5. On Samsung phones also open Settings → Apps → Omni → Battery and make sure it is
+   **Unrestricted** (Χωρίς περιορισμούς), and that Omni is not in "Sleeping apps".
+
+To test: block your own mobile number in Omni (Προστασία κλήσεων → Μπλοκάρισμα αριθμού, or
+**Μπλοκάρισμα** on your call in the landline list), lock grandma's phone, call the landline, hang up
+after a few rings. Within about 15 seconds her phone should show the red warning. Then remove your
+number again (Προστασία κλήσεων → Αριθμοί που μπλοκάρατε εσείς → Αφαίρεση).
 
 ## Editing the blocklist
 
@@ -166,14 +216,16 @@ app/
     AndroidManifest.xml
     java/com/grandma/omni/
       OmniApp.kt                Application: initialises the features at startup
-      MainActivity.kt           navigation (Home / Meds / Calls) and the home screen
+      MainActivity.kt           navigation (Home / Meds / Calls / Landline) and the home screen
       ui/Components.kt          OmniScaffold (top bar + big "Πίσω" button), BigButton
       ui/theme/                 OmniTheme: high-contrast colours, large typography
       calls/                    call protection feature (CallScreeningService, blocklist)
       calls/web/                daily read of the two review sites' pages
+      landline/                 landline warnings: router call log, service, red warning screen
       meds/                     medication list feature
       update/                   "Ενημέρωση εφαρμογής": update check, download, installer
-    res/                        strings (Greek), theme, launcher icon, FileProvider paths
+    res/                        strings (Greek), theme, launcher icon, FileProvider paths,
+                                network security config (plain http to the router only)
   src/test/                     unit tests
 gradle/wrapper/                 Gradle wrapper (8.11.1)
 ```
