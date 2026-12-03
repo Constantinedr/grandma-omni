@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Omni</string>
+
+    <!-- Shared UI -->
+    <string name="omni_back">Πίσω</string>
+
+    <!-- Home screen -->
+    <string name="home_title">Omni</string>
+    <string name="home_greeting_morning">Καλημέρα!</string>
+    <string name="home_greeting_evening">Καλησπέρα!</string>
+    <string name="home_meds_title">Φάρμακα</string>
+    <string name="home_meds_subtitle">Λίστα για τον γιατρό</string>
+    <string name="home_calls_title">Προστασία κλήσεων</string>
+    <string name="home_calls_subtitle">Μπλοκάρισμα ενοχλητικών αριθμών</string>
+</resources>

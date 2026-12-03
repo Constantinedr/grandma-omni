@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Call protection feature (package com.grandma.omni.calls). Greek UI text. -->
+    <string name="calls_title">Προστασία κλήσεων</string>
+    <string name="calls_loading">Φόρτωση…</string>
+
+    <!-- Status -->
+    <string name="calls_status_active">Η προστασία είναι ενεργή</string>
+    <string name="calls_status_active_desc">Οι κλήσεις από μπλοκαρισμένους αριθμούς απορρίπτονται αυτόματα, χωρίς να χτυπήσει το τηλέφωνο.</string>
+    <string name="calls_status_inactive">Η προστασία ΔΕΝ είναι ενεργή</string>
+    <string name="calls_status_inactive_desc">Πατήστε «Ενεργοποίηση» και επιλέξτε το Omni.</string>
+    <string name="calls_enable">Ενεργοποίηση</string>
+    <string name="calls_enable_hint">Αν δεν εμφανίστηκε παράθυρο, ανοίξτε τις ρυθμίσεις και ορίστε το Omni ως εφαρμογή αναγνώρισης κλήσεων και ανεπιθύμητων κλήσεων.</string>
+    <string name="calls_open_settings">Άνοιγμα ρυθμίσεων</string>
+    <string name="calls_requires_android10">Η προστασία κλήσεων χρειάζεται Android 10 ή νεότερο. Αυτό το τηλέφωνο έχει παλαιότερη έκδοση.</string>
+
+    <!-- Counts -->
+    <string name="calls_counts_total">Μπλοκαρισμένοι αριθμοί: %1$d</string>
+    <string name="calls_counts_breakdown">λίστα: %1$d · λήψη: %2$d · internet: %3$d · χειροκίνητα: %4$d</string>
+    <string name="calls_counts_allowed">Ποτέ μπλοκάρισμα: %1$d</string>
+
+    <!-- Recently blocked calls -->
+    <string name="calls_recent_title">Πρόσφατες μπλοκαρισμένες κλήσεις</string>
+    <string name="calls_recent_empty">Δεν έχει μπλοκαριστεί καμία κλήση ακόμα.</string>
+    <string name="calls_check">Έλεγχος</string>
+    <string name="calls_unblock">Ξεμπλοκάρισμα</string>
+    <string name="calls_not_blocked_anymore">Δεν μπλοκάρεται πλέον</string>
+    <string name="calls_clear_history">Καθαρισμός ιστορικού</string>
+    <string name="calls_source_bundled">από τη λίστα</string>
+    <string name="calls_source_remote">από τη λήψη</string>
+    <string name="calls_source_web">από το internet</string>
+    <string name="calls_source_web_site">από το internet (%1$s)</string>
+    <string name="calls_source_manual">χειροκίνητα</string>
+
+    <!-- Manual block -->
+    <string name="calls_manual_title">Μπλοκάρισμα αριθμού</string>
+    <string name="calls_number_label">Αριθμός τηλεφώνου</string>
+    <string name="calls_block">Μπλοκάρισμα</string>
+    <string name="calls_check_whitepages">Έλεγχος στο white-pages.gr</string>
+    <string name="calls_never_block">Ποτέ μπλοκάρισμα</string>
+    <string name="calls_invalid_number">Μη έγκυρος αριθμός. Γράψτε π.χ. 6941234567</string>
+    <string name="calls_blocked_ok">Ο αριθμός %1$s μπλοκαρίστηκε.</string>
+    <string name="calls_already_blocked">Ο αριθμός %1$s είναι ήδη μπλοκαρισμένος.</string>
+    <string name="calls_allowed_ok">Ο αριθμός %1$s δεν θα μπλοκάρεται ποτέ.</string>
+    <string name="calls_already_allowed">Ο αριθμός %1$s είναι ήδη στη λίστα «Ποτέ μπλοκάρισμα».</string>
+    <string name="calls_manual_list_title">Αριθμοί που μπλοκάρατε εσείς</string>
+    <string name="calls_manual_empty">Δεν έχετε μπλοκάρει κανέναν αριθμό.</string>
+    <string name="calls_remove">Αφαίρεση</string>
+    <string name="calls_removed_ok">Ο αριθμός %1$s αφαιρέθηκε.</string>
+    <string name="calls_still_blocked_by_list">Ο αριθμός %1$s αφαιρέθηκε, αλλά είναι και σε άλλη λίστα, οπότε θα συνεχίσει να μπλοκάρεται. Για να μην μπλοκάρεται, πατήστε «Ποτέ μπλοκάρισμα».</string>
+
+    <!-- Allowlist -->
+    <string name="calls_allowed_title">Ποτέ μπλοκάρισμα</string>
+    <string name="calls_allowed_help">Αυτοί οι αριθμοί δεν μπλοκάρονται ποτέ, ακόμα κι αν βρίσκονται σε κάποια λίστα.</string>
+    <string name="calls_allowed_empty">Η λίστα είναι κενή.</string>
+
+    <!-- Confirm dialogs -->
+    <string name="calls_cancel">Ακύρωση</string>
+    <string name="calls_clear">Καθαρισμός</string>
+    <string name="calls_confirm_remove_manual_title">Αφαίρεση αριθμού;</string>
+    <string name="calls_confirm_remove_manual_text">Ο αριθμός %1$s θα αφαιρεθεί από τους αριθμούς που μπλοκάρατε.</string>
+    <string name="calls_confirm_remove_allowed_title">Αφαίρεση από «Ποτέ μπλοκάρισμα»;</string>
+    <string name="calls_confirm_remove_allowed_text">Ο αριθμός %1$s θα μπλοκάρεται ξανά αν βρίσκεται σε κάποια λίστα.</string>
+    <string name="calls_confirm_unblock_title">Ξεμπλοκάρισμα αριθμού;</string>
+    <string name="calls_confirm_unblock_manual_text">Ο αριθμός %1$s θα αφαιρεθεί από τους αριθμούς που μπλοκάρατε και θα μπορεί ξανά να σας καλεί.</string>
+    <string name="calls_confirm_unblock_list_text">Ο αριθμός %1$s θα μπει στη λίστα «Ποτέ μπλοκάρισμα» και θα μπορεί ξανά να σας καλεί.</string>
+    <string name="calls_confirm_clear_history_title">Καθαρισμός ιστορικού;</string>
+    <string name="calls_confirm_clear_history_text">Θα σβηστεί η λίστα με τις πρόσφατες μπλοκαρισμένες κλήσεις. Οι αριθμοί θα συνεχίσουν να μπλοκάρονται.</string>
+    <string name="calls_confirm_clear_url_title">Αφαίρεση διεύθυνσης;</string>
+    <string name="calls_confirm_clear_url_text">Η αυτόματη λήψη από αυτή τη διεύθυνση θα σταματήσει και η λίστα που έχει ληφθεί θα διαγραφεί.</string>
+
+    <!-- Internet lists -->
+    <string name="calls_web_title">Αυτόματες λίστες από το internet</string>
+    <string name="calls_web_help">Μία φορά την ημέρα το Omni διαβάζει την αρχική σελίδα του white-pages.gr και τη σελίδα πρόσφατων αναφορών του poiosmekalese.gr και μπλοκάρει αριθμούς με κακές κριτικές.</string>
+    <string name="calls_web_switch">Χρήση λιστών από το internet</string>
+    <string name="calls_web_count">Μπλοκαρισμένοι από το internet: %1$d</string>
+    <string name="calls_web_never">Δεν έχει γίνει ακόμα ενημέρωση.</string>
+    <string name="calls_web_last_update">Τελευταία ενημέρωση: %1$s</string>
+    <string name="calls_web_site_ok">%1$s: εντάξει (%2$d αριθμοί)</string>
+    <string name="calls_web_site_error">%1$s: σφάλμα — %2$s</string>
+    <string name="calls_unknown_error">άγνωστο σφάλμα</string>
+    <string name="calls_web_min_bad">Ελάχιστες κακές κριτικές:</string>
+    <string name="calls_web_min_bad_less">Λιγότερες κριτικές</string>
+    <string name="calls_web_min_bad_more">Περισσότερες κριτικές</string>
+    <string name="calls_web_unrated_warning">Προσοχή: αυτές οι λίστες δείχνουν απλώς ποιοι αριθμοί αναζητήθηκαν, όχι κακές κριτικές — μπορεί να περιέχουν και τράπεζες, νοσοκομεία ή γιατρούς.</string>
+    <string name="calls_update_now">Ενημέρωση τώρα</string>
+    <string name="calls_sync_running">Γίνεται ενημέρωση…</string>
+
+    <!-- Advanced: remote list URL -->
+    <string name="calls_advanced">Ρυθμίσεις για προχωρημένους</string>
+    <string name="calls_url_label">Διεύθυνση λίστας (URL)</string>
+    <string name="calls_url_help">Δική σας λίστα: αρχείο κειμένου (.txt) με έναν αριθμό ανά γραμμή. Ενημερώνεται αυτόματα μία φορά την ημέρα.</string>
+    <string name="calls_save">Αποθήκευση</string>
+    <string name="calls_url_invalid">Η διεύθυνση πρέπει να ξεκινά με https://</string>
+    <string name="calls_url_status_never">Δεν έχει γίνει ακόμα λήψη από τη διεύθυνση.</string>
+    <string name="calls_url_status_ok">Τελευταία λήψη: %1$s — %2$s</string>
+    <string name="calls_url_status_error">Τελευταία προσπάθεια: %1$s — %2$s</string>
+
+    <!-- Remote list download results -->
+    <string name="calls_sync_ok">Η λίστα ενημερώθηκε: %1$d αριθμοί.</string>
+    <string name="calls_sync_ok_with_invalid">Η λίστα ενημερώθηκε: %1$d αριθμοί (%2$d άκυρες γραμμές αγνοήθηκαν).</string>
+    <string name="calls_sync_err_no_url">Δεν έχει οριστεί διεύθυνση.</string>
+    <string name="calls_sync_err_http">Ο διακομιστής απάντησε με κωδικό %1$d. Η λίστα δεν άλλαξε.</string>
+    <string name="calls_sync_err_html">Η διεύθυνση δίνει ιστοσελίδα (HTML) αντί για αρχείο κειμένου. Η λίστα δεν άλλαξε.</string>
+    <string name="calls_sync_err_too_big">Το αρχείο είναι πολύ μεγάλο (όριο 2 MB). Η λίστα δεν άλλαξε.</string>
+    <string name="calls_sync_err_no_numbers">Το αρχείο δεν περιέχει έγκυρους αριθμούς. Η λίστα δεν άλλαξε.</string>
+    <string name="calls_sync_err_empty">Το αρχείο είναι κενό. Η λίστα δεν άλλαξε.</string>
+    <string name="calls_sync_err_network">Δεν ήταν δυνατή η σύνδεση. Η λίστα δεν άλλαξε. (%1$s)</string>
+    <string name="calls_sync_err_cleartext">Το Android επιτρέπει μόνο διευθύνσεις https://</string>
+    <string name="calls_sync_err_redirects">Πάρα πολλές ανακατευθύνσεις. Η λίστα δεν άλλαξε.</string>
+    <string name="calls_sync_err_other">Σφάλμα: %1$s</string>
+
+    <string name="calls_no_browser">Δεν βρέθηκε πρόγραμμα περιήγησης.</string>
+</resources>

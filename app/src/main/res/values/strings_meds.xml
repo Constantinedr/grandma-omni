@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Meds list feature (com.grandma.omni.meds). All names prefixed meds_. -->
+    <string name="meds_title">Φάρμακα</string>
+
+    <!-- Default first line of the message to the doctor (user can change it in the app). -->
+    <string name="meds_default_intro">Καλημέρα γιατρέ, θα ήθελα συνταγή για τα παρακάτω φάρμακα:</string>
+
+    <!-- Hints / empty states -->
+    <string name="meds_empty_hint">Η λίστα είναι άδεια. Γράψτε το όνομα ενός φαρμάκου πιο κάτω και πατήστε «Προσθήκη».</string>
+    <string name="meds_none_selected_hint">Πατήστε σε ένα φάρμακο για να το προσθέσετε στη λίστα</string>
+    <string name="meds_selected_badge">Στη λίστα</string>
+
+    <!-- Quantity buttons (spoken descriptions) -->
+    <string name="meds_decrease">Ένα λιγότερο</string>
+    <string name="meds_increase">Ένα ακόμα</string>
+
+    <!-- Adding -->
+    <string name="meds_add_label">Νέο φάρμακο</string>
+    <string name="meds_add_button">Προσθήκη</string>
+    <string name="meds_add_blank">Γράψτε πρώτα το όνομα του φαρμάκου</string>
+    <string name="meds_add_duplicate">Το «%1$s» υπάρχει ήδη στη λίστα</string>
+    <string name="meds_added">Προστέθηκε: %1$s</string>
+
+    <!-- Edit mode -->
+    <string name="meds_edit_list">Επεξεργασία λίστας</string>
+    <string name="meds_edit_done">Τέλος επεξεργασίας</string>
+    <string name="meds_move_up">Πάνω</string>
+    <string name="meds_move_down">Κάτω</string>
+    <string name="meds_rename">Μετονομασία</string>
+    <string name="meds_delete">Διαγραφή</string>
+    <string name="meds_cancel">Άκυρο</string>
+    <string name="meds_save">Αποθήκευση</string>
+
+    <!-- Dialogs -->
+    <string name="meds_delete_title">Διαγραφή φαρμάκου</string>
+    <string name="meds_delete_message">Να διαγραφεί το «%1$s» από τη λίστα;</string>
+    <string name="meds_rename_title">Μετονομασία φαρμάκου</string>
+    <string name="meds_rename_label">Όνομα φαρμάκου</string>
+    <string name="meds_name_blank">Το όνομα δεν μπορεί να είναι κενό</string>
+    <string name="meds_reset_title">Μηδενισμός ποσοτήτων</string>
+    <string name="meds_reset_message">Όλες οι ποσότητες θα γίνουν 0. Τα φάρμακα θα μείνουν στη λίστα.</string>
+    <string name="meds_reset_confirm">Μηδενισμός</string>
+
+    <!-- Message section -->
+    <string name="meds_message_section">Μήνυμα για τον γιατρό</string>
+    <string name="meds_intro_label">Αρχή μηνύματος</string>
+    <string name="meds_closing_label">Τέλος μηνύματος (π.χ. το όνομά σας)</string>
+    <string name="meds_message_label">Μήνυμα (μπορείτε να το διορθώσετε πριν το στείλετε)</string>
+    <string name="meds_copy">Αντιγραφή</string>
+    <string name="meds_copied">Αντιγράφηκε</string>
+    <string name="meds_send">Αποστολή</string>
+    <string name="meds_send_chooser">Αποστολή με…</string>
+    <string name="meds_no_send_app">Δεν βρέθηκε εφαρμογή για αποστολή</string>
+    <string name="meds_message_empty">Το μήνυμα είναι κενό</string>
+    <string name="meds_reset">Μηδενισμός ποσοτήτων</string>
+</resources>

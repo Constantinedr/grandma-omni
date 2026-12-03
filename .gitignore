@@ -1,0 +1,26 @@
+# Gradle
+.gradle/
+build/
+/app/build/
+
+# Local SDK path written by Android Studio
+local.properties
+
+# IDE
+.idea/
+*.iml
+
+# Kotlin
+.kotlin/
+
+# Android Studio / native build outputs
+captures/
+.cxx/
+.externalNativeBuild/
+
+# OS
+.DS_Store
+
+# App signing key: kept out of the public repo (CI restores it from a secret)
+*.keystore
+*.jks
