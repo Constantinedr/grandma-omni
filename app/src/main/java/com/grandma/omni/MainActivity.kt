@@ -47,6 +47,7 @@ import com.grandma.omni.calls.CallProtectionScreen
 import com.grandma.omni.meds.MedsScreen
 import com.grandma.omni.ui.OmniScaffold
 import com.grandma.omni.ui.theme.OmniTheme
+import com.grandma.omni.update.UpdateSection
 import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -154,6 +155,8 @@ private fun HomeScreen(onOpen: (Screen) -> Unit) {
             tiles.forEach { tile ->
                 HomeTileCard(tile = tile, onClick = { onOpen(tile.target) })
             }
+            Spacer(Modifier.height(16.dp))
+            UpdateSection()
         }
     }
 }

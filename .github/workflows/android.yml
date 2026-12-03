@@ -79,10 +79,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
+        # version.txt is what the app's "Έλεγχος για ενημέρωση" button reads to decide whether to
+        # download omni.apk. app/build.gradle.kts sets versionCode = GITHUB_RUN_NUMBER.
         run: |
+          printf 'versionCode=%s\n' "$GITHUB_RUN_NUMBER" > version.txt
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest omni.apk \
+          gh release create latest omni.apk version.txt \
             --target "$GITHUB_SHA" \
             --title "Τελευταία έκδοση" \
-            --notes "Build ${GITHUB_SHA::7}" \
+            --notes "Build ${GITHUB_RUN_NUMBER} (${GITHUB_SHA::7})" \
             --latest

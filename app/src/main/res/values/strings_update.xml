@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- In-app update (package com.grandma.omni.update). Greek UI text. -->
+    <string name="update_title">Ενημέρωση εφαρμογής</string>
+    <string name="update_current_version">Έκδοση: %1$s</string>
+    <string name="update_check">Έλεγχος για ενημέρωση</string>
+    <string name="update_checking">Έλεγχος…</string>
+    <string name="update_up_to_date">Έχετε την τελευταία έκδοση.</string>
+    <string name="update_downloading">Λήψη νέας έκδοσης…</string>
+    <string name="update_downloading_percent">Λήψη νέας έκδοσης… %1$d%%</string>
+    <string name="update_ready">Η νέα έκδοση %1$s είναι έτοιμη.</string>
+    <string name="update_install_hint">Στο παράθυρο που θα ανοίξει, πατήστε «Ενημέρωση». Τα δεδομένα (π.χ. τα φάρμακα) δεν χάνονται.</string>
+    <string name="update_install">Εγκατάσταση</string>
+    <string name="update_permission_help">Την πρώτη φορά το Android ζητά άδεια: πατήστε «Άδεια», ενεργοποιήστε το «Να επιτρέπεται από αυτή την πηγή» και μετά πατήστε Πίσω.</string>
+    <string name="update_permission_button">Άδεια</string>
+
+    <!-- Errors -->
+    <string name="update_err_network">Δεν ήταν δυνατή η σύνδεση. Ελέγξτε το Wi-Fi και δοκιμάστε ξανά.</string>
+    <string name="update_err_not_found">Δεν βρέθηκε η έκδοση στο GitHub. Αν μόλις έγινε αλλαγή, δοκιμάστε ξανά σε λίγα λεπτά.</string>
+    <string name="update_err_http">Ο διακομιστής απάντησε με κωδικό %1$d. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="update_err_bad_version">Δεν ήταν δυνατό να διαβαστεί η νέα έκδοση. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="update_err_bad_file">Το αρχείο που κατέβηκε δεν είναι σωστό. Δοκιμάστε ξανά.</string>
+    <string name="update_err_too_big">Το αρχείο της ενημέρωσης είναι πολύ μεγάλο.</string>
+    <string name="update_err_signature">Η νέα έκδοση έχει διαφορετική υπογραφή και δεν μπορεί να μπει πάνω στην παλιά. ΜΗΝ απεγκαταστήσετε το Omni: θα χαθούν τα δεδομένα.</string>
+    <string name="update_err_no_installer">Δεν βρέθηκε πρόγραμμα εγκατάστασης εφαρμογών.</string>
+    <string name="update_err_other">Σφάλμα: %1$s</string>
+</resources>

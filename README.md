@@ -68,8 +68,20 @@ by accident.
 
 ### Updating
 
-Download the newest `omni.apk` from **Releases → latest** and install it the same way. It installs
-**over** the old version and **keeps all her data** (for example her medication list).
+At the bottom of Omni's home screen, under **Ενημέρωση εφαρμογής**, press **Έλεγχος για
+ενημέρωση**. If a newer build exists, Omni downloads it and opens Android's installer: press
+**Ενημέρωση** there. The first time, Android asks for permission ("Install unknown apps") for
+Omni: press **Άδεια**, turn it on, and press Back.
+
+Behind the button, Omni reads `version.txt` from **Releases → latest** and compares its
+`versionCode` with the installed one. Before opening the installer it checks that the downloaded
+APK is Omni, is newer, and is signed with the same key.
+
+Without the button (or on versions before it existed): download the newest `omni.apk` from
+**Releases → latest** and install it the same way as the first time.
+
+Either way the update installs **over** the old version and **keeps all her data** (for example
+her medication list).
 
 That works because every published build is signed with the same key (see [Signing](#signing)). Do **not** uninstall Omni before updating: uninstalling deletes its data.
 
@@ -105,7 +117,8 @@ Commit and push the change to `main`. GitHub Actions builds a new APK and replac
 2. runs the unit tests and builds the debug APK (`./gradlew testDebugUnitTest assembleDebug`),
 3. uploads `omni.apk` as a build artifact named `omni-apk` (and the test reports if something fails),
 4. on pushes to `main` only, deletes the old GitHub Release tagged `latest` and creates a new one
-   with the fresh `omni.apk`.
+   with the fresh `omni.apk` and `version.txt` (`versionCode=<run number>`, read by the in-app
+   update button).
 
 ## Building locally
 
@@ -159,7 +172,8 @@ app/
       calls/                    call protection feature (CallScreeningService, blocklist)
       calls/web/                daily read of the two review sites' pages
       meds/                     medication list feature
-    res/                        strings (Greek), theme, launcher icon
+      update/                   "Ενημέρωση εφαρμογής": update check, download, installer
+    res/                        strings (Greek), theme, launcher icon, FileProvider paths
   src/test/                     unit tests
 gradle/wrapper/                 Gradle wrapper (8.11.1)
 ```

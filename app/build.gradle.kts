@@ -13,6 +13,7 @@ android {
         minSdk = 26
         targetSdk = 35
         // CI sets GITHUB_RUN_NUMBER, so every published APK has a higher version than the last.
+        // CI also publishes it as version.txt, which the in-app update check compares against.
         val buildNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
         versionCode = buildNumber
         versionName = "0.1.$buildNumber"
